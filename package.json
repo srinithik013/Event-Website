@@ -1,0 +1,12 @@
+{
+  "name": "infinity-bliss-events",
+  "version": "1.0.0",
+  "description": "Event management website with a Node.js backend and a static frontend.",
+  "private": true,
+  "scripts": {
+    "dev": "npm run dev --prefix backend"
+  },
+  "keywords": [
+    "event", "management", "node"
+  ]
+}

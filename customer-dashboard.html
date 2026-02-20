@@ -1,0 +1,88 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Customer Dashboard - Infinity Bliss</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container" style="padding-top:100px;">
+    <h2>Your Bookings</h2>
+    <div id="myBookings">Loading...</div>
+
+    <h3 style="margin-top:20px">New Booking</h3>
+    <form id="bookingForm">
+      <div class="form-group"><label>Event Type</label><select name="event_type"><option>Birthday</option><option>Engagement</option><option>Baby Shower</option></select></div>
+      <div class="form-group"><label>Date</label><input name="date" type="date" required></div>
+      <div class="form-group"><label>Guests</label><input name="guests" type="number"></div>
+      <div class="form-group"><label>Package</label><select name="package" id="packageSelect"><option>Loading...</option></select></div>
+      <button class="btn" type="submit">Book</button>
+    </form>
+  </div>
+  <!-- This helper provides the 'post' function for API calls -->
+  <script src="assets/js/app.js"></script>
+  <script>
+    // Note: The 'LIVE_URL' in assets/js/app.js should be set to your backend URL.
+    // For local dev, it can be an empty string to use relative paths.
+
+    function renderBookingItem(booking) {
+      const div = document.createElement('div');
+      div.className = 'booking-row';
+      const eventDate = new Date(booking.event_date).toLocaleDateString();
+      const meta = `
+        <div>
+          <strong>${booking.event_type}</strong> — ${eventDate}
+          <br>
+          <small>Status: <span class="status-${booking.status}">${booking.status}</span></small>
+        </div>`;
+      div.innerHTML = meta;
+      // NOTE: Edit and Cancel buttons removed as the API endpoints for them do not exist yet.
+      return div;
+    }
+
+    async function loadBookings() {
+      const container = document.getElementById('myBookings');
+      container.innerHTML = 'Loading...';
+      try {
+        const res = await fetch(`${LIVE_URL}/api/booking/my-bookings`, { credentials: 'include' });
+        if (res.status === 401) {
+          window.location.href = 'login.html'; // Redirect if not logged in
+          return;
+        }
+        const data = await res.json();
+        container.innerHTML = '';
+        if (!data.bookings || data.bookings.length === 0) {
+          container.innerText = 'No bookings yet.';
+        } else {
+          data.bookings.forEach(b => container.appendChild(renderBookingItem(b)));
+        }
+      } catch (e) {
+        console.error(e);
+        container.innerText = 'Error loading bookings. Please ensure you are logged in.';
+      }
+    }
+
+    document.getElementById('bookingForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const formData = new FormData(e.target);
+      const data = {
+        eventType: formData.get('event_type'),
+        eventDate: formData.get('date'),
+        guestCount: formData.get('guests')
+      };
+
+      const result = await post('/api/booking', data);
+      if (result.id) {
+        alert('Booking request sent successfully!');
+        e.target.reset();
+        loadBookings(); // Refresh the list
+      } else {
+        alert(result.message || 'There was an error submitting your booking.');
+      }
+    });
+
+    // NOTE: Package loading is disabled as the API endpoint for it does not exist yet.
+    loadBookings();
+  </script>
+</body>
+</html>

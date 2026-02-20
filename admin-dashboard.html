@@ -1,0 +1,139 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Admin Dashboard - Infinity Bliss</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container" style="padding-top:100px;">
+    <h2>Admin Dashboard</h2>
+    <p>Manage bookings, packages and view statistics.</p>
+
+    <section style="margin-top:18px">
+      <h3>Statistics</h3>
+      <div id="stats" class="stats-row">Loading...</div>
+    </section>
+
+    <section style="margin-top:18px">
+      <h3>Bookings</h3>
+      <div id="bookings">Loading...</div>
+    </section>
+
+    <section style="margin-top:18px">
+      <h3>Packages</h3>
+      <div id="packages">Loading...</div>
+      <form id="addPackageForm" style="margin-top:12px;max-width:520px">
+        <div class="form-group"><label>Name</label><input name="name" required></div>
+        <div class="form-group"><label>Price</label><input name="price" required></div>
+        <div class="form-group"><label>Description</label><textarea name="description"></textarea></div>
+        <button class="btn" type="submit">Add Package</button>
+      </form>
+    </section>
+  </div>
+  <!-- This helper provides the 'post' function for API calls -->
+  <script src="assets/js/app.js"></script>
+  <script>
+    // Note: The 'LIVE_URL' in assets/js/app.js should be set to your backend URL.
+
+    async function updateBookingStatus(bookingId, newStatus) {
+      try {
+        const res = await fetch(`${LIVE_URL}/api/booking/${bookingId}/status`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify({ status: newStatus })
+        });
+        const result = await res.json();
+        if (result.booking) {
+          loadBookings(); // Refresh the list on success
+        } else {
+          alert(result.message || 'Failed to update status.');
+        }
+      } catch (e) {
+        console.error(e);
+        alert('An error occurred while updating status.');
+      }
+    }
+
+    function renderBookingRow(booking) {
+      const div = document.createElement('div');
+      div.className = 'booking-row';
+      const eventDate = new Date(booking.event_date).toLocaleDateString();
+
+      div.innerHTML = `
+        <div>
+          <strong>${booking.event_type}</strong> on ${eventDate}
+          <br>
+          <small>By: ${booking.user_name} (${booking.user_email}) | Status: <span class="status-${booking.status}">${booking.status}</span></small>
+        </div>
+      `;
+
+      const actions = document.createElement('div');
+      actions.className = 'row-actions';
+
+      if (booking.status === 'pending') {
+        const approveBtn = document.createElement('button');
+        approveBtn.textContent = 'Approve';
+        approveBtn.className = 'btn small';
+        approveBtn.onclick = () => updateBookingStatus(booking.id, 'approved');
+        actions.appendChild(approveBtn);
+      } else if (booking.status === 'approved') {
+        const pendingBtn = document.createElement('button');
+        pendingBtn.textContent = 'Set to Pending';
+        pendingBtn.className = 'btn small';
+        pendingBtn.onclick = () => updateBookingStatus(booking.id, 'pending');
+        actions.appendChild(pendingBtn);
+      }
+      // NOTE: Delete button is removed as the API endpoint for it does not exist yet.
+      div.appendChild(actions);
+      return div;
+    }
+
+    async function loadBookings() {
+      const bookingsContainer = document.getElementById('bookings');
+      const statsContainer = document.getElementById('stats');
+      bookingsContainer.innerHTML = 'Loading...';
+      statsContainer.innerHTML = 'Loading...';
+
+      try {
+        const res = await fetch(`${LIVE_URL}/api/booking`, { credentials: 'include' });
+        if (res.status === 401 || res.status === 403) {
+          window.location.href = 'login.html'; // Redirect if not admin
+          return;
+        }
+        const data = await res.json();
+        const bookings = data.bookings || [];
+
+        // Render bookings
+        bookingsContainer.innerHTML = '';
+        if (bookings.length === 0) {
+          bookingsContainer.innerText = 'No bookings yet.';
+        } else {
+          bookings.forEach(b => bookingsContainer.appendChild(renderBookingRow(b)));
+        }
+
+        // Render stats
+        const total = bookings.length;
+        const pending = bookings.filter(b => b.status === 'pending').length;
+        const approved = bookings.filter(b => b.status === 'approved').length;
+        statsContainer.innerHTML = `
+          <div class="stat-card">Total<br><strong>${total}</strong></div>
+          <div class="stat-card">Pending<br><strong>${pending}</strong></div>
+          <div class="stat-card">Approved<br><strong>${approved}</strong></div>
+        `;
+      } catch (e) {
+        console.error(e);
+        bookingsContainer.innerText = 'Error loading bookings.';
+        statsContainer.innerText = 'Error loading stats.';
+      }
+    }
+
+    // NOTE: Package management is disabled as the API endpoints for it do not exist yet.
+    document.getElementById('packages').innerHTML = 'Package management is not yet available.';
+    document.getElementById('addPackageForm').style.display = 'none';
+
+    loadBookings();
+  </script>
+</body>
+</html>

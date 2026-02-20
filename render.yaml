@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: infinity-bliss-events
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGO_URI
+        fromDatabase:
+          name: infinity_bliss_db
+          property: connectionString
+      - key: SESSION_SECRET
+        generateValue: true
+databases:
+  - name: infinity_bliss_db
+    databaseName: infinity_bliss_events
+    plan: free

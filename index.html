@@ -1,0 +1,1288 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infinity Bliss Events - Birthday, Engagement & Baby Shower Celebrations</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- AOS Animation CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* ===== RESET & BASE STYLES ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #ffb6c1;
+            --secondary-color: #ffd1dc;
+            --accent-color: #ff69b4;
+            --dark-color: #2d2d2d;
+            --light-pink: #fff0f5;
+            --cream: #fffdd0;
+            --light-blue: #add8e6;
+            --white: #ffffff;
+            --text-color: #555;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #fff0f5 0%, #e6e6fa 50%, #f0f8ff 100%);
+        }
+
+        h1, h2, h3, h4 {
+            font-weight: 600;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ===== HEADER & NAVIGATION ===== */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 15px rgba(255, 182, 193, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .header.scrolled {
+            padding: 10px 0;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo img {
+            height: 50px;
+            width: auto;
+        }
+
+        .logo-text {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--accent-color);
+            margin-left: 10px;
+        }
+
+        .logo-text span {
+            color: var(--dark-color);
+        }
+
+        .nav-menu {
+            display: none;
+            list-style: none;
+            gap: 25px;
+            align-items: center;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            color: var(--dark-color);
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: var(--accent-color);
+        }
+
+        .nav-btn {
+            padding: 10px 25px;
+            background: var(--accent-color);
+            color: var(--white);
+            border-radius: 25px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            background: var(--dark-color);
+            transform: translateY(-2px);
+        }
+
+        /* ===== SIDE MENU ===== */
+        .side-menu {
+            position: fixed;
+            top: 0;
+            right: -350px;
+            width: 320px;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: -5px 0 30px rgba(0,0,0,0.15);
+            z-index: 2000;
+            transition: right 0.4s ease;
+            padding: 30px;
+            overflow-y: auto;
+        }
+
+        .side-menu.active {
+            right: 0;
+        }
+
+        .side-menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .side-menu-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .side-menu-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--secondary-color);
+        }
+
+        .side-menu-close {
+            width: 40px;
+            height: 40px;
+            background: var(--secondary-color);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .side-menu-close:hover {
+            background: var(--accent-color);
+            color: var(--white);
+            transform: rotate(90deg);
+        }
+
+        .side-menu-links {
+            list-style: none;
+        }
+
+        .side-menu-links li {
+            margin-bottom: 12px;
+        }
+
+        .side-menu-links a {
+            display: block;
+            padding: 15px 20px;
+            font-size: 18px;
+            font-weight: 500;
+            color: var(--dark-color);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .side-menu-links a:hover {
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+            padding-left: 25px;
+            color: var(--accent-color);
+            transform: translateX(5px);
+        }
+
+        .side-menu-links .nav-btn {
+            display: inline-block;
+            padding: 15px 30px;
+            background: var(--accent-color);
+            color: var(--white);
+            border-radius: 25px;
+            font-weight: 600;
+            text-align: center;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .side-menu-links .nav-btn:hover {
+            background: var(--dark-color);
+            transform: scale(1.05);
+        }
+
+        .hamburger {
+            display: block;
+            cursor: pointer;
+            z-index: 2001;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 25px;
+            height: 3px;
+            background: var(--dark-color);
+            margin: 5px 0;
+            transition: all 0.3s ease;
+            border-radius: 2px;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('images/background.jpeg');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding-top: 80px;
+        }
+
+        .hero-content {
+            max-width: 700px;
+            padding: 30px;
+            background: rgba(255,255,255,0.9);
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(255,182,193,0.3);
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            margin-bottom: 15px;
+            color: var(--dark-color);
+        }
+
+        .hero h1 span {
+            color: var(--accent-color);
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 25px;
+            color: var(--text-color);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 35px;
+            background: var(--accent-color);
+            color: var(--white);
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background: var(--dark-color);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255,105,180,0.4);
+        }
+
+        /* ===== ABOUT SECTION ===== */
+        .about-section {
+            padding: 80px 20px;
+            background: var(--white);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 36px;
+            color: var(--dark-color);
+            margin-bottom: 10px;
+        }
+
+        .section-title .subtitle {
+            color: var(--accent-color);
+            font-size: 14px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .about-container {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text p {
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        .about-image {
+            flex: 1;
+        }
+
+        .about-image img {
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(255,182,193,0.4);
+        }
+
+        /* ===== SERVICES SECTION ===== */
+        .services-section {
+            padding: 80px 20px;
+            background: linear-gradient(135deg, #fff0f5 0%, #fffdd0 100%);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .service-card {
+            background: var(--white);
+            padding: 35px 25px;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(255,105,180,0.2);
+        }
+
+        .service-icon {
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        .service-card h3 {
+            font-size: 22px;
+            margin-bottom: 12px;
+            color: var(--dark-color);
+        }
+
+        .service-card p {
+            font-size: 14px;
+            color: var(--text-color);
+            line-height: 1.7;
+        }
+
+        /* ===== PACKAGES SECTION ===== */
+        .packages-section {
+            padding: 80px 20px;
+            background: var(--white);
+        }
+
+        .packages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .package-card {
+            background: linear-gradient(135deg, #fff0f5 0%, #e6e6fa 100%);
+            padding: 35px;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .package-card:hover {
+            border-color: var(--accent-color);
+            transform: scale(1.02);
+        }
+
+        .package-card.featured {
+            background: linear-gradient(135deg, #ff69b4 0%, #ffb6c1 100%);
+            color: var(--white);
+        }
+
+        .package-card h3 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .package-price {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--accent-color);
+            margin-bottom: 15px;
+        }
+
+        .package-card.featured .package-price {
+            color: var(--white);
+        }
+
+        .package-features {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+
+        .package-features li {
+            padding: 8px 0;
+            font-size: 14px;
+        }
+
+        /* ===== RATES SECTION ===== */
+        .rates-section {
+            padding: 80px 20px;
+            background: linear-gradient(135deg, #f0f8ff 0%, #fff0f5 100%);
+        }
+
+        .rates-table {
+            width: 100%;
+            max-width: 800px;
+            margin: 30px auto 0;
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .rates-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .rates-table th,
+        .rates-table td {
+            padding: 18px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        .rates-table th {
+            background: var(--accent-color);
+            color: var(--white);
+            font-weight: 600;
+        }
+
+        .rates-table tr:hover {
+            background: var(--light-pink);
+        }
+
+        /* ===== GALLERY SECTION ===== */
+        .gallery-section {
+            padding: 80px 20px;
+            background: var(--white);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            height: 250px;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.7));
+            padding: 15px;
+            color: var(--white);
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+
+        /* ===== TESTIMONIALS SECTION ===== */
+        .testimonials-section {
+            padding: 80px 20px;
+            background: linear-gradient(135deg, #fffdd0 0%, #f0f8ff 100%);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .testimonial-card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 15px;
+            line-height: 1.7;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .testimonial-author img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .author-info h4 {
+            font-size: 16px;
+            color: var(--dark-color);
+        }
+
+        .author-info span {
+            font-size: 13px;
+            color: var(--accent-color);
+        }
+
+        /* ===== CONTACT SECTION ===== */
+        .contact-section {
+            padding: 80px 20px;
+            background: var(--white);
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+        }
+
+        .contact-info h3 {
+            font-size: 28px;
+            margin-bottom: 15px;
+            color: var(--dark-color);
+        }
+
+        .contact-info p {
+            margin-bottom: 25px;
+            line-height: 1.7;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .contact-item i {
+            width: 45px;
+            height: 45px;
+            background: var(--accent-color);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .contact-form {
+            background: var(--light-pink);
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(255,182,193,0.3);
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 500;
+            color: var(--dark-color);
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #eee;
+            border-radius: 10px;
+            font-family: inherit;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--accent-color);
+        }
+
+        .form-group textarea {
+            height: 100px;
+            resize: vertical;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--dark-color);
+            color: var(--white);
+            padding: 50px 20px 20px;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto 30px;
+        }
+
+        .footer-about h3 {
+            font-size: 24px;
+            margin-bottom: 12px;
+            color: var(--accent-color);
+        }
+
+        .footer-about p {
+            line-height: 1.7;
+            color: #aaa;
+        }
+
+        .footer-links h4,
+        .footer-social h4 {
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links ul li {
+            margin-bottom: 8px;
+        }
+
+        .footer-links a {
+            color: #aaa;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-color);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .social-icons a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            background: var(--accent-color);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #aaa;
+        }
+
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            .nav-menu {
+                display: none;
+            }
+
+            .about-container {
+                flex-direction: column;
+            }
+
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title h2 {
+                font-size: 28px;
+            }
+
+            .side-menu {
+                width: 100%;
+                right: -100%;
+            }
+
+            .side-menu-links a {
+                padding: 18px 20px;
+                font-size: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 26px;
+            }
+
+            .hero p {
+                font-size: 14px;
+            }
+
+            .btn {
+                padding: 12px 25px;
+                font-size: 14px;
+            }
+
+            .section-title h2 {
+                font-size: 24px;
+            }
+
+            .side-menu-links a {
+                padding: 15px 18px;
+                font-size: 18px;
+            }
+
+            .logo img {
+                height: 40px;
+            }
+
+            .logo-text {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="header" id="header">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <img src="images/logo.png" alt="Logo">
+                <span class="logo-text">Infinity <span>Bliss Events</span></span>
+            </a>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#services" class="nav-link">Services</a></li>
+                <li><a href="#packages" class="nav-link">Packages</a></li>
+                <li><a href="#rates" class="nav-link">Rates</a></li>
+                <li><a href="#gallery" class="nav-link">Gallery</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+                <li><a href="login.html" class="nav-btn">Login</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- SIDE MENU -->
+    <div class="side-menu-overlay" id="sideMenuOverlay"></div>
+    <div class="side-menu" id="sideMenu">
+        <div class="side-menu-header">
+            <a href="#" class="logo">Infinity Bliss</a>
+            <button class="side-menu-close" id="sideMenuClose">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <ul class="side-menu-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#packages">Packages</a></li>
+            <li><a href="#rates">Rates</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="login.html" class="nav-btn" style="display:inline-block; margin-top:15px;">Login</a></li>
+        </ul>
+    </div>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+        <div class="hero-content" data-aos="fade-up">
+            <h1>Make Your <span>Special Moments</span> Unforgettable</h1>
+            <p>Infinity Bliss Events - Creative decoration, seamless planning, and stress-free event management for Birthday Parties, Engagements, and Baby Showers.</p>
+            <a href="#contact" class="btn">Book Your Event</a>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="about-section" id="about">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <span class="subtitle">Who We Are</span>
+                <h2>About Infinity Bliss Events</h2>
+            </div>
+            <div class="about-container">
+                <div class="about-text" data-aos="fade-right">
+                    <p>
+                        Infinity Bliss Events is a modern small-scale event management service specializing in Birthday Parties, Engagement Ceremonies, and Baby Shower celebrations.
+                    </p>
+                    <p>
+                        We provide creative decoration, seamless planning, and stress-free event management to make every special moment memorable. Our team is dedicated to transforming your vision into reality with beautiful pastel-themed designs and professional coordination.
+                    </p>
+                    <p>
+                        Whether it's a fun birthday celebration, an elegant engagement ceremony, or a heartwarming baby shower, we ensure every detail is perfect.
+                    </p>
+                </div>
+                <div class="about-image" data-aos="fade-left">
+                    <img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=600" alt="Celebration">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section class="services-section" id="services">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <span class="subtitle">What We Offer</span>
+                <h2>Our Services</h2>
+            </div>
+            <div class="services-grid">
+                <div class="service-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="service-icon">🎂</div>
+                    <h3>Birthday Party</h3>
+                    <p>Theme-based decoration, balloon & backdrop setup, cake arrangement, photography & videography, music and entertainment.</p>
+                </div>
+                <div class="service-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="service-icon">💍</div>
+                    <h3>Engagement Ceremony</h3>
+                    <p>Elegant stage decoration, flower & lighting arrangements, guest seating management, photography & videography.</p>
+                </div>
+                <div class="service-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="service-icon">👶</div>
+                    <h3>Baby Shower</h3>
+                    <p>Traditional & modern themes, customized decoration, welcome setup, event coordination.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PACKAGES SECTION -->
+    <section class="packages-section" id="packages">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <span class="subtitle">Choose Your Plan</span>
+                <h2>Our Packages</h2>
+            </div>
+            <div class="packages-grid">
+                <div class="package-card" data-aos="fade-up" data-aos-delay="100">
+                    <h3>Silver Package</h3>
+                    <div class="package-price">₹5,000+</div>
+                    <ul class="package-features">
+                        <li>✓ Basic decoration</li>
+                        <li>✓ Photography</li>
+                        <li>✓ Cake arrangement</li>
+                        <li>✓ Basic setup</li>
+                    </ul>
+                    <a href="#contact" class="btn">Book Now</a>
+                </div>
+                <div class="package-card featured" data-aos="fade-up" data-aos-delay="200">
+                    <h3>Gold Package</h3>
+                    <div class="package-price">₹10,000+</div>
+                    <ul class="package-features">
+                        <li>✓ All Silver features</li>
+                        <li>✓ Advanced decoration</li>
+                        <li>✓ Music setup</li>
+                        <li>✓ Catering coordination</li>
+                    </ul>
+                    <a href="#contact" class="btn" style="background: white; color: var(--accent-color);">Book Now</a>
+                </div>
+                <div class="package-card" data-aos="fade-up" data-aos-delay="300">
+                    <h3>Premium Package</h3>
+                    <div class="package-price">₹20,000+</div>
+                    <ul class="package-features">
+                        <li>✓ All Gold features</li>
+                        <li>✓ Custom themes</li>
+                        <li>✓ Complete coordination</li>
+                        <li>✓ Videography</li>
+                    </ul>
+                    <a href="#contact" class="btn">Book Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RATES SECTION -->
+    <section class="rates-section" id="rates">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <span class="subtitle">Transparent Pricing</span>
+                <h2>Decoration Rates</h2>
+            </div>
+            <div class="rates-table" data-aos="fade-up">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Event Type</th>
+                            <th>Basic Decoration (₹)</th>
+                            <th>Premium Decoration (₹)</th>
+                            <th>Notes</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Birthday Party</td>
+                            <td>3,000 – 5,000</td>
+                            <td>7,000 – 10,000</td>
+                            <td>Balloon, backdrop, minimal lighting</td>
+                        </tr>
+                        <tr>
+                            <td>Engagement Ceremony</td>
+                            <td>5,000 – 8,000</td>
+                            <td>12,000 – 15,000</td>
+                            <td>Flowers, stage setup, LED lights</td>
+                        </tr>
+                        <tr>
+                            <td>Baby Shower</td>
+                            <td>4,000 – 6,000</td>
+                            <td>8,000 – 12,000</td>
+                            <td>Theme decoration, welcome setup</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALLERY SECTION -->
+    <section class="gallery-section" id="gallery">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <span class="subtitle">Our Work</span>
+                <h2>Event Gallery</h2>
+            </div>
+            <div class="gallery-grid">
+                <!-- Birthday Party -->
+                <div class="gallery-item" data-aos="zoom-in">
+                    <img src="images/Birthday decoration.jpg" alt="Birthday Party">
+                    <div class="gallery-overlay"><h4>Birthday Party</h4></div>
+                </div>
+                <!-- Engagement -->
+                <div class="gallery-item" data-aos="zoom-in" data-aos-delay="100">
+                    <img src="images/Enagmement Decoration.jpg" alt="Engagement">
+                    <div class="gallery-overlay"><h4>Engagement</h4></div>
+                </div>
+                <!-- Baby Shower -->
+                <div class="gallery-item" data-aos="zoom-in" data-aos-delay="200">
+                    <img src="images/Baby Shower Decoration.jpg" alt="Baby Shower">
+                    <div class="gallery-overlay"><h4>Baby Shower</h4></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS SECTION -->
+    <section class="testimonials-section" id="testimonials">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <span class="subtitle">Happy Clients</span>
+                <h2>What They Say</h2>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card" data-aos="fade-up" data-aos-delay="100">
+                    <p class="testimonial-text">Amazing birthday party for my child! The decorations were beautiful and the team was very professional. Highly recommended!</p>
+                    <div class="testimonial-author">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100" alt="Sarah">
+                        <div class="author-info">
+                            <h4>Sarah Mathew</h4>
+                            <span>Birthday Party</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card" data-aos="fade-up" data-aos-delay="200">
+                    <p class="testimonial-text">Our engagement ceremony was perfect! The team understood exactly what we wanted. Beautiful decorations and smooth coordination.</p>
+                    <div class="testimonial-author">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100" alt="Raj">
+                        <div class="author-info">
+                            <h4>Raj Patel</h4>
+                            <span>Engagement</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card" data-aos="fade-up" data-aos-delay="300">
+                    <p class="testimonial-text">Beautiful baby shower decorations! The team created a lovely atmosphere for our special moment. Thank you Infinity Bliss!</p>
+                    <div class="testimonial-author">
+                        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100" alt="Anu">
+                        <div class="author-info">
+                            <h4>Anu Srinivasan</h4>
+                            <span>Baby Shower</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="contact-section" id="contact">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <span class="subtitle">Get In Touch</span>
+                <h2>Contact Us</h2>
+            </div>
+            <div class="contact-container">
+                <div class="contact-info" data-aos="fade-right">
+                    <h3>Let's Plan Your Event</h3>
+                    <p>Ready to create an unforgettable celebration? Contact us today for a free consultation!</p>
+                    <div class="contact-item">
+                        <i class="fas fa-phone-alt"></i>
+                        <div>
+                            <h4>Phone</h4>
+                            <p>+91-8754378877</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>Email</h4>
+                            <p>srinthik3240@gmail.comcom</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>Address</h4>
+                            <p>Coimbatore,Tamilnadu</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form" data-aos="fade-left">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Your Name</label>
+                            <input type="text" id="name" name="name" placeholder="Enter your name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone</label>
+                            <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="eventType">Event Type</label>
+                            <select id="eventType" name="eventType" required>
+                                <option value="">Select event type</option>
+                                <option value="birthday">Birthday Party</option>
+                                <option value="engagement">Engagement Ceremony</option>
+                                <option value="babyshower">Baby Shower</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="date">Event Date</label>
+                            <input type="date" id="date" name="date" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Your Message</label>
+                            <textarea id="message" name="message" placeholder="Tell us about your event..."></textarea>
+                        </div>
+                        <button type="submit" class="btn" style="width: 100%; border: none; cursor: pointer;">Send Enquiry</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-about">
+                <h3>Infinity Bliss Events</h3>
+                <p>Creative decoration, seamless planning, and stress-free event management for your special moments.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#packages">Packages</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-social">
+                <h4>Follow Us</h4>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Infinity Bliss Events. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- AOS Animation JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <script>
+        // Initialize AOS Animation
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+
+        // Side Menu Toggle
+        const hamburger = document.getElementById('hamburger');
+        const sideMenu = document.getElementById('sideMenu');
+        const sideMenuOverlay = document.getElementById('sideMenuOverlay');
+        const sideMenuClose = document.getElementById('sideMenuClose');
+        const sideMenuLinks = document.querySelectorAll('.side-menu-links a');
+
+        hamburger.addEventListener('click', () => {
+            sideMenu.classList.add('active');
+            sideMenuOverlay.classList.add('active');
+            hamburger.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+
+        const closeSideMenu = () => {
+            sideMenu.classList.remove('active');
+            sideMenuOverlay.classList.remove('active');
+            hamburger.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        };
+
+        sideMenuClose.addEventListener('click', closeSideMenu);
+        sideMenuOverlay.addEventListener('click', closeSideMenu);
+        
+        sideMenuLinks.forEach(link => {
+            link.addEventListener('click', closeSideMenu);
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Form submission
+        const contactForm = document.getElementById('contactForm');
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            alert('Thank you, ' + name + '! We have received your enquiry. We will contact you shortly.');
+            contactForm.reset();
+        });
+    </script>
+</body>
+</html>

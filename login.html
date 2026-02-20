@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Login - Infinity Bliss Events</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container" style="padding-top:110px;max-width:480px">
+    <div class="card" style="background:#fff;padding:20px;border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,0.06)">
+      <h2 style="margin-bottom:6px">Login</h2>
+      <p style="color:var(--muted);margin-bottom:14px">Access your account to manage bookings.</p>
+      <form id="loginForm">
+        <div class="form-group"><label>Email</label><input type="email" name="email" required></div>
+        <div class="form-group"><label>Password</label><input type="password" name="password" required></div>
+        <button class="btn" type="submit">Login</button>
+      </form>
+      <p style="margin-top:12px;font-size:14px">Don't have an account? <a href="register.html">Register</a></p>
+    </div>
+  </div>
+  <!-- This helper provides the 'post' function for API calls -->
+  <script src="assets/js/app.js"></script>
+  <script>
+    document.getElementById('loginForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(e.target).entries());
+      const result = await post('/api/auth/login', data);
+
+      if (result.user && result.user.id) {
+        // Redirect based on user role
+        if (result.user.role === 'admin') {
+          window.location.href = 'admin-dashboard.html';
+        } else {
+          window.location.href = 'customer-dashboard.html';
+        }
+      } else {
+        alert(result.message || 'Login failed. Please check your credentials.');
+      }
+    });
+  </script>
+</body>
+</html>
